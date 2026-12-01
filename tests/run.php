@@ -133,7 +133,7 @@ foreach ( glob( PATSCH9FS_PATH . 'data/bls/?.json' ) as $file ) {
         if ( ! $checked_bls_conflict && isset( $record['nutrients']['fat'], $record['nutrients']['saturates'] ) && $record['nutrients']['saturates'] > $record['nutrients']['fat'] + .000001 ) {
             $source = Sources::bls( $id );
             check( $source['nutrients'] === $record['nutrients'], 'Contradictory BLS source values are never silently capped.' );
-            check( str_contains( $source['warning'], 'Betroffen:' ) && str_contains( $source['warning'], ProductData::labels()['saturates'] ), 'BLS warning identifies the conflicting nutrient fields.' );
+            check( str_contains( $source['warning'], 'Affected:' ) && str_contains( $source['warning'], ProductData::labels()['saturates'] ), 'BLS warning identifies the conflicting nutrient fields.' );
             throws( static fn() => ProductData::sanitize( array( 'mode' => 'recipe', 'yield' => 100, 'recipe' => array( array( 'name' => $record['name'], 'grams' => 100, 'nutrients' => $record['nutrients'] ) ) ) ), 'Inconsistent ingredient snapshots still fail server validation.' );
             $checked_bls_conflict = true;
         }

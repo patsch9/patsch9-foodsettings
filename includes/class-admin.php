@@ -102,6 +102,9 @@ final class Admin {
 		$score = null !== $draft ? array( 'grade' => null, 'reason' => 'Die wiederhergestellten Eingaben müssen zuerst korrigiert und gespeichert werden.' ) : ProductData::score( $d );
 		echo '<p><strong>Berechnung nach gespeichertem Stand: ' . esc_html( empty( $score['grade'] ) ? $score['reason'] : strtoupper( $score['grade'] ) . ' (Punkte: ' . ( $score['score'] ?? 'Wasser' ) . ')' ) . '</strong></p><p>Kein Rückschluss aus Produktnamen. Prozentanteil nach den offiziellen Regeln bestimmen; z. B. zählen Nüsse beim allgemeinen Algorithmus nicht als Obst. Reines Wasser und ausgeschlossene Produktgruppen bewusst einordnen. Die Anzeige setzt passende Nutzungsrechte und offizielle Grafiken in den Einstellungen voraus.</p></details>';
 		echo '<input type="hidden" id="patsch9fs-recipe-json" name="patsch9fs_recipe_json" value="' . esc_attr( wp_json_encode( $d['recipe'] ) ) . '"><input type="hidden" id="patsch9fs-sources-json" name="patsch9fs_sources_json" value="' . esc_attr( wp_json_encode( $d['sources'] ) ) . '">';
+		if ( ! empty( $d['enabled'] ) && ( ! ProductData::approved( $d ) || ProductData::publication_errors( $d, $product_object->is_type( 'variable' ) ) ) ) {
+			echo '<p class="patsch9fs-review-required" role="status">' . esc_html__( 'Food declaration needs review. Sales are blocked when strict sales mode is enabled.', 'patsch9-foodsettings' ) . '</p>';
+		}
 		echo '<div class="patsch9fs-review"><p><strong>Status: ' . esc_html( ProductData::approved( $d ) ? 'Für die Shopanzeige freigegeben.' : 'Noch nicht für die Shopanzeige freigegeben.' ) . '</strong></p><label><input type="checkbox" id="patsch9fs-approve" name="patsch9fs_approve" value="1"> Ich habe die endgültigen Angaben, Zutaten, Allergene, Bezugsgröße und Quellen geprüft und gebe diese Version zur Anzeige frei.</label><p>Änderungen entziehen eine bestehende Freigabe. Bei unverändertem Speichern bleibt sie erhalten. Daten ohne Freigabe erscheinen nicht im Shop.</p></div>';
 		echo '</div></div>';
 	}
@@ -203,6 +206,10 @@ final class Admin {
 			echo '<p><label>Offizielles Logo ' . esc_html( strtoupper( $grade ) ) . ' <input class="patsch9fs-logo-id" name="logo_' . esc_attr( $grade ) . '" type="number" min="0" value="' . esc_attr( $id ) . '"></label> <button class="button patsch9fs-pick-logo" type="button">Bild auswählen</button></p>';
 		}
 		submit_button( 'Einstellungen speichern' );
+		echo '<h2>' . esc_html__( 'Sales and data retention', 'patsch9-foodsettings' ) . '</h2>';
+		foreach ( array( 'strict_sales' => __( 'Only sell food products with valid, approved declarations', 'patsch9-foodsettings' ), 'delete_data_on_uninstall' => __( 'Delete settings and product food data on uninstall. Historical order snapshots are retained.', 'patsch9-foodsettings' ) ) as $key => $label ) {
+			echo '<p><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="yes" ' . checked( get_option( 'patsch9fs_' . $key, 'no' ), 'yes', false ) . '> ' . esc_html( $label ) . '</label></p>';
+		}
 		echo '</form><h2>Verwendung</h2><p>Produkte → Produkt bearbeiten → Produktdaten → Lebensmittel (Patsch9). Standardmäßig Ausgabe im Tab „Zutaten &amp; Nährwerte“. Für eigene Produktvorlagen und Block-Themes einen Shortcode-Block mit <code>[patsch9fs_food]</code> oder <code>[patsch9fs_food id="123"]</code> einsetzen. Angaben mit abweichenden Varianten als separate einfache Produkte pflegen.</p></div>';
 	}
 	public static function save_settings(): void {
@@ -210,7 +217,7 @@ final class Admin {
 			wp_die( 'Keine Berechtigung.', '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'patsch9fs_settings' );
-		foreach ( array( 'off_enabled', 'nutri_rights' ) as $key ) {
+		foreach ( array( 'off_enabled', 'nutri_rights', 'strict_sales', 'delete_data_on_uninstall' ) as $key ) {
 			update_option( 'patsch9fs_' . $key, ! empty( $_POST[ $key ] ) ? 'yes' : 'no', false );
 		}
 		foreach ( range( 'a', 'e' ) as $grade ) {

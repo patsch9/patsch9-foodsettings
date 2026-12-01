@@ -123,10 +123,7 @@ $draft = EditorDraft::get( $draft_product );
 review_check( true === $draft['enabled'], 'Editor recovery keeps the food-enabled toggle.' );
 review_check( true === $draft['withdrawal_ack'], 'Editor recovery keeps the withdrawal acknowledgement toggle.' );
 
-$method = new ReflectionMethod( Checkout::class, 'indexed_product_ids' );
-$ids = $method->invoke( null );
-review_check( array( 20, 21 ) === $ids, 'Only published indexed parents and published variations are exposed to the block condition.' );
-review_check( 0 === $GLOBALS['patsch9fs_review_index_updates'], 'Reading the checkout index never deletes draft/future products from persistent storage.' );
+// The global index is no longer consulted. Per-cart metadata is tested below.
 
 final class ReviewCheckoutProduct {
     private int $id;

@@ -3,6 +3,7 @@
 // Real WordPress integration is tested separately; these are not WordPress emulation.
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'PATSCH9FS_PATH', dirname( __DIR__ ) . '/' );
+function __( $text, $domain = '' ) { return $text; }
 function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
 function sanitize_text_field( $value ) { return is_scalar( $value ) ? trim( strip_tags( (string) $value ) ) : ''; }
 function sanitize_textarea_field( $value ) { return sanitize_text_field( $value ); }

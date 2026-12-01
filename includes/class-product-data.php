@@ -11,10 +11,10 @@ final class ProductData {
 	public const TEXT_FIELDS = array( 'designation', 'net_quantity', 'drained_weight', 'operator', 'origin', 'storage', 'instructions', 'shelf_life', 'traces', 'ingredient_notes' );
 
 	public static function allergens(): array {
-		return array_combine( self::ALLERGEN_IDS, array( 'Glutenhaltiges Getreide', 'Krebstiere', 'Eier', 'Fisch', 'Erdnüsse', 'Soja', 'Milch (einschl. Laktose)', 'Schalenfrüchte', 'Sellerie', 'Senf', 'Sesam', 'Schwefeldioxid/Sulfite', 'Lupinen', 'Weichtiere' ) );
+		return array_combine( self::ALLERGEN_IDS, array( __( 'Cereals containing gluten', 'patsch9-foodsettings' ), __( 'Crustaceans', 'patsch9-foodsettings' ), __( 'Eggs', 'patsch9-foodsettings' ), __( 'Fish', 'patsch9-foodsettings' ), __( 'Peanuts', 'patsch9-foodsettings' ), __( 'Soybeans', 'patsch9-foodsettings' ), __( 'Milk (including lactose)', 'patsch9-foodsettings' ), __( 'Nuts', 'patsch9-foodsettings' ), __( 'Celery', 'patsch9-foodsettings' ), __( 'Mustard', 'patsch9-foodsettings' ), __( 'Sesame seeds', 'patsch9-foodsettings' ), __( 'Sulphur dioxide/sulphites', 'patsch9-foodsettings' ), __( 'Lupin', 'patsch9-foodsettings' ), __( 'Molluscs', 'patsch9-foodsettings' ) ) );
 	}
 	public static function labels(): array {
-		return array( 'energy_kj' => 'Brennwert (kJ)', 'energy_kcal' => 'Brennwert (kcal)', 'fat' => 'Fett', 'saturates' => 'davon gesättigte Fettsäuren', 'carbs' => 'Kohlenhydrate', 'sugars' => 'davon Zucker', 'fibre' => 'Ballaststoffe', 'protein' => 'Eiweiß', 'salt' => 'Salz' );
+		return array( 'energy_kj' => __( 'Energy (kJ)', 'patsch9-foodsettings' ), 'energy_kcal' => __( 'Energy (kcal)', 'patsch9-foodsettings' ), 'fat' => __( 'Fat', 'patsch9-foodsettings' ), 'saturates' => __( 'of which saturates', 'patsch9-foodsettings' ), 'carbs' => __( 'Carbohydrate', 'patsch9-foodsettings' ), 'sugars' => __( 'of which sugars', 'patsch9-foodsettings' ), 'fibre' => __( 'Fibre', 'patsch9-foodsettings' ), 'protein' => __( 'Protein', 'patsch9-foodsettings' ), 'salt' => __( 'Salt', 'patsch9-foodsettings' ) );
 	}
 	public static function defaults(): array {
 		return array_merge( array_fill_keys( self::TEXT_FIELDS, '' ), array(
