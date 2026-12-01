@@ -23,12 +23,12 @@ final class Sources {
 
 	public static function bls( string $id ): array {
 		if ( ! preg_match( '/^[A-Z][A-Z0-9]{6}$/D', $id ) ) {
-			throw new \InvalidArgumentException( __( 'Invalid BLS code.', 'patsch9-foodsettings' ) );
+			throw new \InvalidArgumentException( esc_html__( 'Invalid BLS code.', 'patsch9-foodsettings' ) );
 		}
 		$path = PATSCH9FS_PATH . 'data/bls/' . $id[0] . '.json';
 		$data = is_file( $path ) ? json_decode( file_get_contents( $path ), true ) : array();
 		if ( ! isset( $data[ $id ] ) ) {
-			throw new \InvalidArgumentException( __( 'BLS record not found.', 'patsch9-foodsettings' ) );
+			throw new \InvalidArgumentException( esc_html__( 'BLS record not found.', 'patsch9-foodsettings' ) );
 		}
 		$record = $data[ $id ];
 		$warning = __( 'BLS average values. Check the ingredient and its raw/cooked state. Supply verified ingredient and allergen information separately.', 'patsch9-foodsettings' );
@@ -50,10 +50,10 @@ final class Sources {
 
 	public static function off( string $barcode ): array {
 		if ( ! preg_match( '/^\d{8,14}$/D', $barcode ) ) {
-			throw new \InvalidArgumentException( __( 'The barcode must contain 8 to 14 digits.', 'patsch9-foodsettings' ) );
+			throw new \InvalidArgumentException( esc_html__( 'The barcode must contain 8 to 14 digits.', 'patsch9-foodsettings' ) );
 		}
 		if ( 'yes' !== get_option( 'patsch9fs_off_enabled', 'no' ) ) {
-			throw new \RuntimeException( __( 'Enable Open Food Facts under WooCommerce > Food information first.', 'patsch9-foodsettings' ) );
+			throw new \RuntimeException( esc_html__( 'Enable Open Food Facts under WooCommerce > Food information first.', 'patsch9-foodsettings' ) );
 		}
 		$cached = get_transient( 'patsch9fs_off_' . $barcode );
 		if ( is_array( $cached ) ) {
@@ -69,7 +69,7 @@ final class Sources {
 				(string) time(), 'patsch9fs_off_lock', time() - 5
 			) );
 			if ( 1 !== $acquired ) {
-				throw new \RuntimeException( __( 'Please wait five seconds before the next barcode request.', 'patsch9-foodsettings' ) );
+				throw new \RuntimeException( esc_html__( 'Please wait five seconds before the next barcode request.', 'patsch9-foodsettings' ) );
 			}
 			wp_cache_delete( 'patsch9fs_off_lock', 'options' );
 		}
@@ -80,16 +80,16 @@ final class Sources {
 			'user-agent' => 'Patsch9FoodSettings/' . PATSCH9FS_VERSION . ' (https://github.com/patsch9/patsch9-foodsettings)',
 		) );
 		if ( is_wp_error( $response ) ) {
-			throw new \RuntimeException( __( 'Open Food Facts is currently unavailable.', 'patsch9-foodsettings' ) );
+			throw new \RuntimeException( esc_html__( 'Open Food Facts is currently unavailable.', 'patsch9-foodsettings' ) );
 		}
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 429 === $status || $status >= 500 ) {
 			update_option( 'patsch9fs_off_lock', time() + 60, false );
-			throw new \RuntimeException( __( 'Open Food Facts is rate limiting requests or is busy. Please try again later.', 'patsch9-foodsettings' ) );
+			throw new \RuntimeException( esc_html__( 'Open Food Facts is rate limiting requests or is busy. Please try again later.', 'patsch9-foodsettings' ) );
 		}
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $status || empty( $body['product'] ) || ! is_array( $body['product'] ) ) {
-			throw new \RuntimeException( __( 'No matching food product was found on Open Food Facts.', 'patsch9-foodsettings' ) );
+			throw new \RuntimeException( esc_html__( 'No matching food product was found on Open Food Facts.', 'patsch9-foodsettings' ) );
 		}
 		$record = self::normalize_off( $body['product'], $barcode );
 		set_transient( 'patsch9fs_off_' . $barcode, $record, DAY_IN_SECONDS );
@@ -113,7 +113,7 @@ final class Sources {
 		$basis = 'g';
 		if ( is_array( $set ) ) {
 			if ( 'as_sold' !== ( $set['preparation'] ?? '' ) || ! in_array( $set['per'] ?? '', array( '100g', '100ml' ), true ) ) {
-				throw new \RuntimeException( __( 'OFF data is not provided per 100 g/ml as sold. Enter verified manufacturer values manually.', 'patsch9-foodsettings' ) );
+				throw new \RuntimeException( esc_html__( 'OFF data is not provided per 100 g/ml as sold. Enter verified manufacturer values manually.', 'patsch9-foodsettings' ) );
 			}
 			$basis = '100ml' === $set['per'] ? 'ml' : 'g';
 			foreach ( $map as $key => $off_key ) {
