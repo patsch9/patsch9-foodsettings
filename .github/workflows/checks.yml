@@ -167,6 +167,7 @@ jobs:
         run: |
           node_modules/.bin/wp-env run cli env PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp eval-file patsch9fs-tests/integration.php
           node_modules/.bin/wp-env run cli env PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp eval-file patsch9fs-tests/test-checkout-integration.php
+          node_modules/.bin/wp-env run cli env PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp eval-file patsch9fs-tests/test-lifecycle-integration.php
       - name: Strict WordPress Plugin Check on the installed package
         if: ${{ !inputs.release_only }}
         shell: bash

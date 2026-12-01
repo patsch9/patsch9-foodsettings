@@ -30,6 +30,7 @@ for hpos in "${stores[@]}"; do
   echo "Order storage HPOS=$hpos"
   PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp_site eval-file "$source_dir/tests/integration.php"
   PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp_site eval-file "$source_dir/tests/test-checkout-integration.php"
+  PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp_site eval-file "$source_dir/tests/test-lifecycle-integration.php"
   # Use an independently extracted installable package for Plugin Check as well.
   wp_site plugin install plugin-check --activate --quiet
   wp_site plugin check patsch9-foodsettings --format=strict-json --ignore-codes=plugin_updater_detected,readme_short_description_non_official_language,readme_description_non_official_language --require="$site_dir/wp-content/plugins/plugin-check/cli.php" > "$site_dir/plugin-check.json" 2>&1 || { cat "$site_dir/plugin-check.json"; exit 1; }
