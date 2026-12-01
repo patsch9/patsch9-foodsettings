@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2026.12.1 – vorbereitet am 2026-12-01
+
+- Verkaufsschutz bei inkompatiblem WooCommerce und optional für nicht freigegebene Lebensmittelangaben.
+- Checkout-Bedingungen aus den tatsächlichen Warenkorbprodukten statt eines gemeinsam überschreibbaren Produktindex.
+- Übersetzbares Frontend und Datenquellen mit deutschem Sprachkatalog; optionale Deinstallation erhält Bestell-Snapshots.
+- PHP-Testmatrix und reproduzierbare Kompatibilitätsprofile erweitert; Releases müssen das gebaute Paket mit CPT und HPOS prüfen.
+
 ## 2026.11.1 – 2026-11-03
 
 - „Lebensmittel (P9)“ als WooCommerce-Produktoption in die Kopfzeile der Produktdaten verschoben. Der Lebensmitteldaten-Reiter ist nur sichtbar, wenn diese Option aktiviert ist; bestehende als Lebensmittel markierte Produkte werden beim ersten Speichern sauber in das neue Index-Metafeld übernommen.

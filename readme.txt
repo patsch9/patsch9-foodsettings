@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
 WC requires at least: 9.9
-Stable tag: 2026.11.1
+Stable tag: 2026.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,12 @@ Nur mit ausdrücklich bestätigten identischen Zutaten, Nährwerten und Füllmen
 Nein. Öffentlich erscheinen ausschließlich freigegebene Deklarationen und Quellenangaben. Administratoren und Benutzer mit Produktbearbeitungsrechten haben Zugriff auf die Rezeptur.
 
 == Changelog ==
+
+= 2026.12.1 =
+* Verkaufsschutz bei inkompatiblem WooCommerce und optional für nicht freigegebene Lebensmittelangaben.
+* Checkout-Bedingungen aus den tatsächlichen Warenkorbprodukten statt eines gemeinsam überschreibbaren Produktindex.
+* Übersetzbares Frontend und Datenquellen mit deutschem Sprachkatalog; optionale Deinstallation erhält Bestell-Snapshots.
+* CI-Prüfungen für PHP 8.5/8.6, feste Produktionsversionen, wöchentliche Kompatibilitätstests und Prüfung versionierter Releasepakete.
 
 = 2026.11.1 =
 * Lebensmittel-Aktivierung in die WooCommerce-Produktkopfzeile verschoben; der Lebensmitteldaten-Reiter erscheint nur für aktivierte Produkte.

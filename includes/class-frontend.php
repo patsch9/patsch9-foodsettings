@@ -8,7 +8,7 @@ final class Frontend {
 		add_filter( 'woocommerce_product_tabs', static function ( $tabs ) {
 			global $product;
 			if ( $product && ProductData::approved( ProductData::get( $product ) ) ) {
-				$tabs['patsch9fs_food'] = array( 'title' => __( 'Zutaten & Nährwerte', 'patsch9-foodsettings' ), 'priority' => 25, 'callback' => static function () {
+				$tabs['patsch9fs_food'] = array( 'title' => __( 'Ingredients & nutrition', 'patsch9-foodsettings' ), 'priority' => 25, 'callback' => static function () {
 					global $product;
 					// All output is escaped inside render().
 					echo self::render( $product ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -44,35 +44,35 @@ final class Frontend {
 		if ( ! ProductData::approved( $d ) || ProductData::publication_errors( $d, $product->is_type( 'variable' ) ) ) {
 			return '';
 		}
-		$html = '<section class="patsch9fs-food" aria-label="Lebensmittelinformationen">';
+		$html = '<section class="patsch9fs-food" aria-label="' . esc_attr__( 'Food information', 'patsch9-foodsettings' ) . '">';
 		if ( $d['designation'] ) {
 			$html .= '<h3>' . esc_html( $d['designation'] ) . '</h3>';
 		}
 		if ( $d['ingredients'] ) {
-			$html .= '<h4>Zutaten</h4><p>' . ProductData::html( $d['ingredients'] ) . '</p>';
+			$html .= '<h4>' . esc_html__( 'Ingredients', 'patsch9-foodsettings' ) . '</h4><p>' . ProductData::html( $d['ingredients'] ) . '</p>';
 		}
 		if ( '' !== $d['ingredient_notes'] ) {
-			$html .= '<div class="patsch9fs-ingredient-notes"><h4>Zutatenhinweise</h4><p>' . nl2br( esc_html( $d['ingredient_notes'] ) ) . '</p></div>';
+			$html .= '<div class="patsch9fs-ingredient-notes"><h4>' . esc_html__( 'Ingredient notes', 'patsch9-foodsettings' ) . '</h4><p>' . nl2br( esc_html( $d['ingredient_notes'] ) ) . '</p></div>';
 		}
 		if ( $d['allergens'] ) {
 			$allergens = ProductData::allergens();
-			$html .= '<p><strong>Enthält: ' . esc_html( implode( ', ', array_map( static fn( $id ) => $allergens[ $id ], $d['allergens'] ) ) ) . '.</strong></p>';
+			$html .= '<p><strong>' . esc_html__( 'Contains:', 'patsch9-foodsettings' ) . ' ' . esc_html( implode( ', ', array_map( static fn( $id ) => $allergens[ $id ], $d['allergens'] ) ) ) . '.</strong></p>';
 		}
 		if ( $d['traces'] ) {
 			$html .= '<p>' . esc_html( $d['traces'] ) . '</p>';
 		}
 		$n = $d['nutrients'];
 		if ( ! Nutrition::missing( $n ) ) {
-			$html .= '<table class="shop_attributes patsch9fs-nutrition"><caption>Durchschnittliche Nährwerte</caption><thead><tr><th scope="col">Nährwert</th><th scope="col">Je 100 ' . esc_html( $d['basis'] ) . '</th>';
+			$html .= '<table class="shop_attributes patsch9fs-nutrition"><caption>' . esc_html__( 'Average nutritional values', 'patsch9-foodsettings' ) . '</caption><thead><tr><th scope="col">' . esc_html__( 'Nutrient', 'patsch9-foodsettings' ) . '</th><th scope="col">' . esc_html__( 'Per 100', 'patsch9-foodsettings' ) . ' ' . esc_html( $d['basis'] ) . '</th>';
 			if ( $d['portion'] ) {
-				$html .= '<th scope="col">Je Portion (' . esc_html( number_format_i18n( $d['portion'], 1 ) . ' ' . $d['basis'] ) . ')</th>';
+				$html .= '<th scope="col">' . esc_html__( 'Per portion', 'patsch9-foodsettings' ) . ' (' . esc_html( number_format_i18n( $d['portion'], 1 ) . ' ' . $d['basis'] ) . ')</th>';
 			}
 			$html .= '</tr></thead><tbody>';
 			foreach ( ProductData::labels() as $key => $label ) {
 				if ( 'energy_kcal' === $key || null === $n[ $key ] ) {
 					continue;
 				}
-				$html .= '<tr><th scope="row">' . esc_html( 'energy_kj' === $key ? 'Brennwert' : $label ) . '</th>';
+				$html .= '<tr><th scope="row">' . esc_html( 'energy_kj' === $key ? __( 'Energy', 'patsch9-foodsettings' ) : $label ) . '</th>';
 				foreach ( $d['portion'] ? array( 1, $d['portion'] / 100 ) : array( 1 ) as $factor ) {
 					$value = 'energy_kj' === $key ? self::number( $n['energy_kj'] * $factor, 'energy_kj' ) . ' kJ / ' . self::number( $n['energy_kcal'] * $factor, 'energy_kcal' ) . ' kcal' : self::number( $n[ $key ] * $factor, $key ) . ' g';
 					$html .= '<td>' . esc_html( $value ) . '</td>';
@@ -82,13 +82,13 @@ final class Frontend {
 			$html .= '</tbody></table>';
 		}
 		$details = '';
-		foreach ( array( 'net_quantity' => 'Nettofüllmenge', 'drained_weight' => 'Abtropfgewicht', 'operator' => 'Lebensmittelunternehmer', 'origin' => 'Herkunft', 'storage' => 'Aufbewahrung', 'instructions' => 'Zubereitung / Verwendung', 'shelf_life' => 'Haltbarkeitshinweis' ) as $key => $label ) {
+		foreach ( array( 'net_quantity' => __( 'Net quantity', 'patsch9-foodsettings' ), 'drained_weight' => __( 'Drained weight', 'patsch9-foodsettings' ), 'operator' => __( 'Food business operator', 'patsch9-foodsettings' ), 'origin' => __( 'Origin', 'patsch9-foodsettings' ), 'storage' => __( 'Storage', 'patsch9-foodsettings' ), 'instructions' => __( 'Preparation / use', 'patsch9-foodsettings' ), 'shelf_life' => __( 'Shelf life information', 'patsch9-foodsettings' ) ) as $key => $label ) {
 			if ( $d[ $key ] ) {
 				$details .= '<dt><strong>' . esc_html( $label ) . '</strong></dt><dd>' . nl2br( esc_html( $d[ $key ] ) ) . '</dd>';
 			}
 		}
 		if ( null !== $d['alcohol'] ) {
-			$details .= '<dt><strong>Alkoholgehalt</strong></dt><dd>' . esc_html( number_format_i18n( $d['alcohol'], 1 ) . ' % vol' ) . '</dd>';
+			$details .= '<dt><strong>' . esc_html__( 'Alcohol content', 'patsch9-foodsettings' ) . '</strong></dt><dd>' . esc_html( number_format_i18n( $d['alcohol'], 1 ) . ' % vol' ) . '</dd>';
 		}
 		if ( '' !== $details ) {
 			$html .= '<dl class="patsch9fs-details">' . $details . '</dl>';
@@ -101,7 +101,7 @@ final class Frontend {
 			}
 		}
 		if ( $d['sources'] ) {
-			$html .= '<p class="patsch9fs-sources"><small>Datenquellen (ggf. für die Rezeptur angepasst): ';
+			$html .= '<p class="patsch9fs-sources"><small>' . esc_html__( 'Data sources (possibly adjusted for this recipe):', 'patsch9-foodsettings' ) . ' ';
 			$links = array();
 			foreach ( $d['sources'] as $s ) {
 				if ( 'bls' === $s['provider'] ) {
