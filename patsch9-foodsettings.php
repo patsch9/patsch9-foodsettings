@@ -15,7 +15,7 @@
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
  * WC requires at least: 9.9
- * WC tested up to: 11.3.1
+ * WC tested up to: 11.3.2
  */
 
 defined( 'ABSPATH' ) || exit;
