@@ -1,15 +1,9 @@
 {
   "name": "patsch9-foodsettings-checks",
   "private": true,
-  "description": "Development-only WordPress integration test harness",
+  "description": "Development-only browser DOM test harness",
   "devDependencies": {
-    "@wordpress/env": "12.0.0",
     "jquery": "3.7.1",
     "jsdom": "30.1.3"
-  },
-  "overrides": {
-    "@wp-playground/storage": {
-      "isomorphic-git": "1.38.8"
-    }
   }
 }

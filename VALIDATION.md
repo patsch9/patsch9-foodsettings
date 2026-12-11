@@ -1,3 +1,11 @@
+## CI maintenance – 2026-12-11
+
+The npm installation is now restricted to browser DOM test dependencies. The
+disposable WordPress integration tests and strict Plugin Check use the native
+MariaDB service and the actual extracted ZIP, for both CPT and HPOS. The
+high/critical audit threshold is unchanged; no vulnerable wp-env dependency is
+required for these tests.
+
 # Validierung
 
 ## Gemini-Review – zusätzliche Korrekturen
