@@ -1,0 +1,312 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: patsch9-foodsettings 2026.12.1\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: patsch9-foodsettings\n"
+
+#: includes/class-admin.php:9
+msgid "Lebensmittel (Patsch9)"
+msgstr ""
+
+#: includes/class-admin.php:63
+msgid "Lebensmittelinformationen"
+msgstr ""
+
+#: includes/class-admin.php:106
+msgid "Food declaration needs review. Sales are blocked when strict sales mode is enabled."
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "Sales and data retention"
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "Only sell food products with valid, approved declarations"
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "Delete settings and product food data on uninstall. Historical order snapshots are retained."
+msgstr ""
+
+#: includes/class-sales-guard.php:48
+msgid "Food information for an item is currently unavailable. Please remove that item or contact the shop."
+msgstr ""
+
+#: includes/class-product-options.php:34
+msgid "Lebensmittel (P9)"
+msgstr ""
+
+#: includes/class-product-options.php:35
+msgid "Aktiviert die Lebensmitteldaten von Patsch9 Food Settings für dieses Produkt."
+msgstr ""
+
+#: includes/class-product-options.php:118
+msgid "Checkout-Bestätigung für individuell angefertigte Lebensmittel verlangen"
+msgstr ""
+
+#: includes/class-product-options.php:119
+msgid "Nur aktivieren, wenn die Voraussetzungen der gesetzlichen Ausnahme tatsächlich erfüllt sind. Der Lebensmittelstatus allein schließt ein Widerrufsrecht nicht aus."
+msgstr ""
+
+#: includes/class-checkout.php:30
+msgid "Ich bestätige, dass die entsprechend gekennzeichneten Lebensmittel nach meiner individuellen Auswahl oder Bestimmung angefertigt werden, und habe zur Kenntnis genommen, dass für diese Waren nach § 312g Abs. 2 Nr. 1 BGB kein Widerrufsrecht besteht."
+msgstr ""
+
+#: includes/class-checkout.php:34
+msgid "Bitte bestätige den Hinweis zum Widerrufsrecht für die individuell angefertigten Lebensmittel."
+msgstr ""
+
+#: includes/class-frontend.php:11
+msgid "Ingredients & nutrition"
+msgstr ""
+
+#: includes/class-frontend.php:47
+msgid "Food information"
+msgstr ""
+
+#: includes/class-frontend.php:52
+msgid "Ingredients"
+msgstr ""
+
+#: includes/class-frontend.php:55
+msgid "Ingredient notes"
+msgstr ""
+
+#: includes/class-frontend.php:59
+msgid "Contains:"
+msgstr ""
+
+#: includes/class-frontend.php:66
+msgid "Average nutritional values"
+msgstr ""
+
+#: includes/class-frontend.php:66
+msgid "Nutrient"
+msgstr ""
+
+#: includes/class-frontend.php:66
+msgid "Per 100"
+msgstr ""
+
+#: includes/class-frontend.php:68
+msgid "Per portion"
+msgstr ""
+
+#: includes/class-frontend.php:75
+msgid "Energy"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Net quantity"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Drained weight"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Food business operator"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Origin"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Storage"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Preparation / use"
+msgstr ""
+
+#: includes/class-frontend.php:85
+msgid "Shelf life information"
+msgstr ""
+
+#: includes/class-frontend.php:91
+msgid "Alcohol content"
+msgstr ""
+
+#: includes/class-frontend.php:104
+msgid "Data sources (possibly adjusted for this recipe):"
+msgstr ""
+
+#: includes/class-sources.php:26
+msgid "Invalid BLS code."
+msgstr ""
+
+#: includes/class-sources.php:31
+msgid "BLS record not found."
+msgstr ""
+
+#: includes/class-sources.php:34
+msgid "BLS average values. Check the ingredient and its raw/cooked state. Supply verified ingredient and allergen information separately."
+msgstr ""
+
+#: includes/class-sources.php:39
+msgid " Affected: %1$s (%2$s g) exceeds %3$s (%4$s g)."
+msgstr ""
+
+#: includes/class-sources.php:40
+msgid " This source contains inconsistent component/total values. Correct them using verified manufacturer data or choose another source before saving."
+msgstr ""
+
+#: includes/class-sources.php:53
+msgid "The barcode must contain 8 to 14 digits."
+msgstr ""
+
+#: includes/class-sources.php:56
+msgid "Enable Open Food Facts under WooCommerce > Food information first."
+msgstr ""
+
+#: includes/class-sources.php:72
+msgid "Please wait five seconds before the next barcode request."
+msgstr ""
+
+#: includes/class-sources.php:83
+msgid "Open Food Facts is currently unavailable."
+msgstr ""
+
+#: includes/class-sources.php:88
+msgid "Open Food Facts is rate limiting requests or is busy. Please try again later."
+msgstr ""
+
+#: includes/class-sources.php:92
+msgid "No matching food product was found on Open Food Facts."
+msgstr ""
+
+#: includes/class-sources.php:116
+msgid "OFF data is not provided per 100 g/ml as sold. Enter verified manufacturer values manually."
+msgstr ""
+
+#: includes/class-sources.php:167
+msgid "May contain traces of %s."
+msgstr ""
+
+#: includes/class-sources.php:170
+msgid "Community data: check the packaging, ingredient list, allergens, traces and reference quantity. Missing values and less-than values remain unknown. Imported Nutri-Score grades are not published automatically."
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Cereals containing gluten"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Crustaceans"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Eggs"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Fish"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Peanuts"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Soybeans"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Milk (including lactose)"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Nuts"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Celery"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Mustard"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Sesame seeds"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Sulphur dioxide/sulphites"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Lupin"
+msgstr ""
+
+#: includes/class-product-data.php:14
+msgid "Molluscs"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Energy (kJ)"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Energy (kcal)"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Fat"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "of which saturates"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Carbohydrate"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "of which sugars"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Fibre"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Protein"
+msgstr ""
+
+#: includes/class-product-data.php:17
+msgid "Salt"
+msgstr ""
+
+#: patsch9-foodsettings.php:35
+msgid "Patsch9 Food Settings benötigt WooCommerce."
+msgstr ""
+
+#: patsch9-foodsettings.php:43
+msgid "Patsch9 Food Settings benötigt WooCommerce 9.9 oder neuer. Die Plugin-Funktionen wurden nicht geladen, damit die verpflichtende Checkout-Bestätigung nicht umgangen werden kann."
+msgstr ""
+
+#: patsch9-foodsettings.php
+msgid "Patsch9 Food Settings – Lebensmittel"
+msgstr ""
+
+#: patsch9-foodsettings.php
+msgid "https://github.com/patsch9/patsch9-foodsettings"
+msgstr ""
+
+#: patsch9-foodsettings.php
+msgid "Zutaten, Allergene, Nährwerte, Rezeptberechnung und öffentliche Lebensmitteldaten für WooCommerce."
+msgstr ""
+
+#: patsch9-foodsettings.php
+msgid "Patrick Schmidt"
+msgstr ""
+
+#: patsch9-foodsettings.php
+msgid "https://github.com/patsch9"
+msgstr ""
