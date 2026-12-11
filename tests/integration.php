@@ -83,7 +83,7 @@ patsch9fs_assert( str_contains( do_shortcode( '[patsch9fs_food id="' . $p->get_i
 patsch9fs_assert( $ingredient_notes === $d['ingredient_notes'], 'Sanitized multiline ingredient notes survive a real product save.' );
 patsch9fs_assert( str_contains( $html, 'patsch9fs-ingredient-notes' ) && str_contains( $html, '31,7 %' ) && str_contains( $html, '54,5 %' ), 'All cocoa notes appear in the public declaration.' );
 patsch9fs_assert( str_contains( $html, "beeinträchtigen.<br />\nKakao:" ), 'Public notes retain line breaks.' );
-patsch9fs_assert( strpos( $html, '<h4>Zutaten</h4>' ) < strpos( $html, '<h4>Zutatenhinweise</h4>' ), 'Notes are placed below the ingredient list.' );
+patsch9fs_assert( strpos( $html, '<h4>' . esc_html__( 'Ingredients', 'patsch9-foodsettings' ) . '</h4>' ) < strpos( $html, '<h4>' . esc_html__( 'Ingredient notes', 'patsch9-foodsettings' ) . '</h4>' ), 'Notes are placed below the ingredient list.' );
 $_POST['patsch9fs']['ingredient_notes'] = $ingredient_notes;
 
 unset( $_POST['patsch9fs_approve'] );

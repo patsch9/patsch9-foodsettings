@@ -7,15 +7,16 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from release_metadata import SLUG, validate
 
 REQUIRED = {
-    f'{SLUG}.php', 'readme.txt', 'LICENSE', 'assets/admin.css', 'assets/admin.js', 'assets/product-options.js',
+    f'{SLUG}.php', 'readme.txt', 'LICENSE', 'uninstall.php',
+    f'languages/{SLUG}.pot', f'languages/{SLUG}-de_DE.po', f'languages/{SLUG}-de_DE.mo', 'assets/admin.css', 'assets/admin.js', 'assets/product-options.js',
     'data/bls/manifest.json', 'data/bls/index.json',
-    *(f'includes/class-{name}.php' for name in ('admin', 'frontend', 'nutrition', 'nutriscore', 'product-data', 'recipe', 'sources', 'editor-draft', 'product-options', 'checkout')),
+    *(f'includes/class-{name}.php' for name in ('admin', 'frontend', 'nutrition', 'nutriscore', 'product-data', 'recipe', 'sources', 'editor-draft', 'product-options', 'checkout', 'sales-guard')),
 }
-RUNTIME_DIRS = {'assets': {'.css', '.js'}, 'includes': {'.php'}, 'data': {'.json'}}
+RUNTIME_DIRS = {'assets': {'.css', '.js'}, 'includes': {'.php'}, 'data': {'.json'}, 'languages': {'.po', '.pot', '.mo'}}
 
 
 def runtime_paths(root):
-    paths = [root / name for name in (f'{SLUG}.php', 'readme.txt', 'LICENSE')]
+    paths = [root / name for name in (f'{SLUG}.php', 'readme.txt', 'LICENSE', 'uninstall.php')]
     for directory, extensions in RUNTIME_DIRS.items():
         parent = root / directory
         if parent.is_symlink() or not parent.is_dir():

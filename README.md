@@ -1,6 +1,6 @@
 # Patsch9 Food Settings – Lebensmittel
 
-Eigenständiges WooCommerce-Plugin für Lebensmittelangaben, öffentliche Nährwertdaten und eigene Rezepturen. **Version 2026.11.1 ist für den ersten GitHub-Release vorbereitet.** WooCommerce ist Voraussetzung; weitere Plugins sind für die Lebensmittelangaben nicht erforderlich.
+Eigenständiges WooCommerce-Plugin für Lebensmittelangaben, öffentliche Nährwertdaten und eigene Rezepturen. **Das Stabilitätsupdate 2026.12.1 ist vorbereitet.** WooCommerce wird benötigt. Finding-Zuordnung, Kompatibilitätsnachweise und Grenzen: [Review-Nachweis](REVIEW-IMPLEMENTATION-2026-12-01.md).
 
 ## Funktionen
 
@@ -20,7 +20,7 @@ Eigenständiges WooCommerce-Plugin für Lebensmittelangaben, öffentliche Nährw
 
 ## Installation
 
-1. Das installierbare ZIP unter [GitHub-Releases](https://github.com/patsch9/patsch9-foodsettings/releases) herunterladen, sobald ein Release erstellt wurde, z. B. `patsch9-foodsettings-2026.11.1.zip`. Vorab steht dasselbe Paket als `release-assets` im jeweiligen GitHub-Actions-Lauf bereit. Die zugehörige `.zip.sha256` erlaubt die Integritätsprüfung mit `sha256sum -c DATEI.zip.sha256`. Alternativ lokal `python3 tools/build_zip.py` ausführen.
+1. Das installierbare ZIP unter [GitHub-Releases](https://github.com/patsch9/patsch9-foodsettings/releases) herunterladen, sobald ein Release erstellt wurde, z. B. `patsch9-foodsettings-2026.12.1.zip`. Vorab steht dasselbe Paket als `release-assets` im jeweiligen GitHub-Actions-Lauf bereit. Die zugehörige `.zip.sha256` erlaubt die Integritätsprüfung mit `sha256sum -c DATEI.zip.sha256`. Alternativ lokal `python3 tools/build_zip.py` ausführen.
 2. In WordPress unter **Plugins → Neues Plugin → Plugin hochladen** installieren und aktivieren. Der Paketordner heißt `patsch9-foodsettings`. Ein ungeändert heruntergeladenes GitHub-Quellarchiv hat einen anderen Ordnernamen und ist nicht das empfohlene Updatepaket.
 3. Produkt im **klassischen WooCommerce-Produkteditor** öffnen, ggf. zuerst als Entwurf speichern.
 4. Produktdaten → Lebensmittel (Patsch9) → Lebensmittel aktivieren und Angaben hinterlegen.
@@ -116,11 +116,14 @@ python3 tests/test-plugin-check.py
 
 Integration ausschließlich in einer **separaten Wegwerf-Testinstallation** mit WooCommerce und WP-CLI: `PATSCH9FS_RUN_INTEGRATION_TESTS=1 wp eval-file tests/integration.php`. Dieser Test legt Produkte und einen Testbenutzer an und verändert die Patsch9-Einstellungen. Nicht im Live-Shop ausführen.
 
-Der Workflow `Plugin checks` prüft PHP 8.1/8.3/8.4, Domänen-/Referenz-/Datentests, JavaScript, Release-Metadaten und Paketgrenzen. Anschließend wird das erzeugte ZIP in einer frischen WordPress-/WooCommerce-Installation mit echter Datenbank installiert. Die Integrations- und Sicherheitsregressionen sowie der strenge WordPress Plugin Check laufen auf diesem Paket. Technische Fehler, Warnungen und unvollständige Checker-Ausgabe blockieren die Freigabe. Drei reine Verzeichnisrichtlinien werden wegen der GitHub-Verteilung und der deutschen Readme gezielt ausgenommen; Details und verbleibende Grenzen stehen in [SECURITY.md](SECURITY.md) und [VALIDATION.md](VALIDATION.md). Die festgeschriebenen Testabhängigkeiten werden zusätzlich mit `npm audit --audit-level=high` geprüft.
+Der Workflow `Plugin checks` prüft PHP 8.1 bis 8.6, Domänen-/Referenz-/Datentests, JavaScript, Release-Metadaten und Paketgrenzen. Anschließend wird das erzeugte ZIP in einer frischen WordPress-/WooCommerce-Installation mit echter Datenbank installiert. Die Integrations- und Sicherheitsregressionen sowie der strenge WordPress Plugin Check laufen auf diesem Paket. Technische Fehler, Warnungen und unvollständige Checker-Ausgabe blockieren die Freigabe. Drei reine Verzeichnisrichtlinien werden wegen der GitHub-Verteilung und der deutschen Readme gezielt ausgenommen; Details und verbleibende Grenzen stehen in [SECURITY.md](SECURITY.md) und [VALIDATION.md](VALIDATION.md). Die festgeschriebenen Testabhängigkeiten werden zusätzlich mit `npm audit --audit-level=high` geprüft.
 
 Release-Tags verwenden das Schema `YYYY.MM.N`, optional `-alphaN` oder `-betaN`, ohne führendes `v`. Der Tag ist die autoritative Release-Version und muss auf einen Commit in `main` zeigen, der zu einem gemergten Pull Request gehört. Alpha-/Beta-Tags werden als GitHub-Prereleases veröffentlicht. Es gibt keinen WordPress.org-/SVN-Deploy und keinen automatischen Updater; GitHub-Updates werden per ZIP installiert. Ablauf: [VERSIONING.md](VERSIONING.md). Sicherheitskonzept und Meldungen: [SECURITY.md](SECURITY.md).
 
 Referenzen: [offizieller Nutri-Score-Rechner und Nutzungsbedingungen](https://www.santepubliquefrance.fr/en/nutrition-and-physical-activity/nutri-score), [LMIV, VO (EU) 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/oj).
+## Stabilitätsupdate 2026.12.1
+
+Die Lebensmitteleinstellungen bieten eine optionale Verkaufssperre für nicht freigegebene Deklarationen und eine ausdrücklich aktivierbare Datenbereinigung bei Deinstallation. Beide sind standardmäßig aus. Historische Lebensmittelangaben in Bestellpositionen bleiben erhalten. Der Checkout benötigt keinen globalen Produktindex mehr; die Metadaten tatsächlicher Warenkorbpositionen bestimmen die Pflichtbestätigung.
 
 ## Lizenz
 

@@ -23,20 +23,21 @@ final class Sources {
 
 	public static function bls( string $id ): array {
 		if ( ! preg_match( '/^[A-Z][A-Z0-9]{6}$/D', $id ) ) {
-			throw new \InvalidArgumentException( 'Ungültiger BLS-Code.' );
+			throw new \InvalidArgumentException( esc_html__( 'Invalid BLS code.', 'patsch9-foodsettings' ) );
 		}
 		$path = PATSCH9FS_PATH . 'data/bls/' . $id[0] . '.json';
 		$data = is_file( $path ) ? json_decode( file_get_contents( $path ), true ) : array();
 		if ( ! isset( $data[ $id ] ) ) {
-			throw new \InvalidArgumentException( 'BLS-Eintrag nicht gefunden.' );
+			throw new \InvalidArgumentException( esc_html__( 'BLS record not found.', 'patsch9-foodsettings' ) );
 		}
 		$record = $data[ $id ];
-		$warning = 'BLS-Durchschnittswerte. Zustand (roh/gegart) und konkrete Zutat abgleichen. BLS liefert hier keine verlässliche Allergen- oder Zutatenliste; diese selbst ergänzen.';
+		$warning = __( 'BLS average values. Check the ingredient and its raw/cooked state. Supply verified ingredient and allergen information separately.', 'patsch9-foodsettings' );
 		foreach ( array( 'saturates' => 'fat', 'sugars' => 'carbs' ) as $child => $parent ) {
 			if ( isset( $record['nutrients'][ $child ], $record['nutrients'][ $parent ] ) && $record['nutrients'][ $child ] > $record['nutrients'][ $parent ] + .000001 ) {
 				$labels = ProductData::labels();
-				$warning .= ' Betroffen: ' . $labels[ $child ] . ' (' . $record['nutrients'][ $child ] . ' g) über ' . $labels[ $parent ] . ' (' . $record['nutrients'][ $parent ] . ' g).';
-				$warning .= ' Dieser Quelldatensatz enthält widersprüchliche Teil-/Gesamtwerte. Vor Verwendung anhand belastbarer Herstellerwerte korrigieren oder andere Quelle wählen; unverändert ist keine Speicherung möglich.';
+				/* translators: 1: nutrient label, 2: amount, 3: total nutrient label, 4: total amount. */
+				$warning .= sprintf( __( ' Affected: %1$s (%2$s g) exceeds %3$s (%4$s g).', 'patsch9-foodsettings' ), $labels[ $child ], $record['nutrients'][ $child ], $labels[ $parent ], $record['nutrients'][ $parent ] );
+				$warning .= __( ' This source contains inconsistent component/total values. Correct them using verified manufacturer data or choose another source before saving.', 'patsch9-foodsettings' );
 			}
 		}
 		return array(
@@ -49,10 +50,10 @@ final class Sources {
 
 	public static function off( string $barcode ): array {
 		if ( ! preg_match( '/^\d{8,14}$/D', $barcode ) ) {
-			throw new \InvalidArgumentException( 'Barcode muss aus 8 bis 14 Ziffern bestehen.' );
+			throw new \InvalidArgumentException( esc_html__( 'The barcode must contain 8 to 14 digits.', 'patsch9-foodsettings' ) );
 		}
 		if ( 'yes' !== get_option( 'patsch9fs_off_enabled', 'no' ) ) {
-			throw new \RuntimeException( 'Open Food Facts zuerst unter WooCommerce > Lebensmitteldaten aktivieren.' );
+			throw new \RuntimeException( esc_html__( 'Enable Open Food Facts under WooCommerce > Food information first.', 'patsch9-foodsettings' ) );
 		}
 		$cached = get_transient( 'patsch9fs_off_' . $barcode );
 		if ( is_array( $cached ) ) {
@@ -68,7 +69,7 @@ final class Sources {
 				(string) time(), 'patsch9fs_off_lock', time() - 5
 			) );
 			if ( 1 !== $acquired ) {
-				throw new \RuntimeException( 'Bitte fünf Sekunden bis zur nächsten Barcodeabfrage warten.' );
+				throw new \RuntimeException( esc_html__( 'Please wait five seconds before the next barcode request.', 'patsch9-foodsettings' ) );
 			}
 			wp_cache_delete( 'patsch9fs_off_lock', 'options' );
 		}
@@ -79,16 +80,16 @@ final class Sources {
 			'user-agent' => 'Patsch9FoodSettings/' . PATSCH9FS_VERSION . ' (https://github.com/patsch9/patsch9-foodsettings)',
 		) );
 		if ( is_wp_error( $response ) ) {
-			throw new \RuntimeException( 'Open Food Facts ist momentan nicht erreichbar.' );
+			throw new \RuntimeException( esc_html__( 'Open Food Facts is currently unavailable.', 'patsch9-foodsettings' ) );
 		}
 		$status = wp_remote_retrieve_response_code( $response );
 		if ( 429 === $status || $status >= 500 ) {
 			update_option( 'patsch9fs_off_lock', time() + 60, false );
-			throw new \RuntimeException( 'Open Food Facts hat die Abfrage begrenzt oder ist ausgelastet. Bitte später erneut versuchen.' );
+			throw new \RuntimeException( esc_html__( 'Open Food Facts is rate limiting requests or is busy. Please try again later.', 'patsch9-foodsettings' ) );
 		}
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $status || empty( $body['product'] ) || ! is_array( $body['product'] ) ) {
-			throw new \RuntimeException( 'Kein passendes Lebensmittel bei Open Food Facts gefunden.' );
+			throw new \RuntimeException( esc_html__( 'No matching food product was found on Open Food Facts.', 'patsch9-foodsettings' ) );
 		}
 		$record = self::normalize_off( $body['product'], $barcode );
 		set_transient( 'patsch9fs_off_' . $barcode, $record, DAY_IN_SECONDS );
@@ -112,7 +113,7 @@ final class Sources {
 		$basis = 'g';
 		if ( is_array( $set ) ) {
 			if ( 'as_sold' !== ( $set['preparation'] ?? '' ) || ! in_array( $set['per'] ?? '', array( '100g', '100ml' ), true ) ) {
-				throw new \RuntimeException( 'OFF-Daten liegen nicht als verkauftes Produkt je 100 g/ml vor. Bitte Herstellerwerte manuell übernehmen.' );
+				throw new \RuntimeException( esc_html__( 'OFF data is not provided per 100 g/ml as sold. Enter verified manufacturer values manually.', 'patsch9-foodsettings' ) );
 			}
 			$basis = '100ml' === $set['per'] ? 'ml' : 'g';
 			foreach ( $map as $key => $off_key ) {
@@ -162,10 +163,11 @@ final class Sources {
 			'name' => $name,
 			'brands' => sanitize_text_field( $p['brands'] ?? '' ), 'basis' => $basis, 'nutrients' => $n,
 			'declaration' => $declaration, 'allergens' => array_values( array_intersect( ProductData::ALLERGEN_IDS, $p['allergens_tags'] ?? array() ) ),
-			'traces' => $traces ? 'Kann Spuren von ' . implode( ', ', $traces ) . ' enthalten.' : '',
+			/* translators: %s: comma-separated allergen names. */
+			'traces' => $traces ? sprintf( __( 'May contain traces of %s.', 'patsch9-foodsettings' ), implode( ', ', $traces ) ) : '',
 			'source' => array( 'provider' => 'off', 'id' => $barcode, 'version' => (string) ( $p['last_modified_t'] ?? '' ), 'name' => $name, 'license' => 'ODbL-1.0', 'retrieved' => gmdate( 'c' ) ),
 			'external_grade' => sanitize_text_field( $p['nutriscore']['2023']['grade'] ?? '' ),
-			'warning' => 'Community-Daten: Packung, deutsche Zutatenliste, Allergene, Spuren und Bezugsgröße kontrollieren. Fehlende oder Kleiner-als-Angaben werden nicht als null interpretiert. Ein fremder Nutri-Score wird nicht automatisch veröffentlicht.',
+			'warning' => __( 'Community data: check the packaging, ingredient list, allergens, traces and reference quantity. Missing values and less-than values remain unknown. Imported Nutri-Score grades are not published automatically.', 'patsch9-foodsettings' ),
 		);
 	}
 }

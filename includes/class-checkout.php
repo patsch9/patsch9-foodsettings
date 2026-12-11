@@ -16,17 +16,14 @@ final class Checkout {
 		add_action( 'woocommerce_store_api_checkout_update_order_from_request', array( __CLASS__, 'handle_block_acknowledgement' ), 50, 2 );
 	}
 
+	/** Retained for integrations; canonical per-product metadata is authoritative. */
 	public static function set_product_requirement( int $product_id, bool $required ): void {
-		$ids = get_option( self::INDEX_OPTION, array() );
-		$ids = is_array( $ids ) ? array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) ) : array();
-		if ( $required ) {
-			$ids[] = absint( $product_id );
-		} else {
-			$ids = array_values( array_diff( $ids, array( absint( $product_id ) ) ) );
-		}
-		$ids = array_values( array_unique( array_filter( $ids ) ) );
-		sort( $ids, SORT_NUMERIC );
-		update_option( self::INDEX_OPTION, $ids, false );
+		unset( $product_id, $required );
+		delete_option( self::INDEX_OPTION );
+	}
+
+	public static function cart_data(): array {
+		return array( 'requires_ack' => self::cart_requires_acknowledgement() );
 	}
 
 	private static function acknowledgement_label(): string {
@@ -98,99 +95,37 @@ final class Checkout {
 		return array_values( array_unique( array_map( 'absint', $ids ) ) );
 	}
 
-	private static function indexed_product_ids(): array {
-		$stored = get_option( self::INDEX_OPTION, array() );
-		$parents = is_array( $stored ) ? array_values( array_unique( array_filter( array_map( 'absint', $stored ) ) ) ) : array();
-		if ( ! $parents ) {
-			return array();
-		}
-
-		// Keep drafts/future products in the persistent index. Publication state is
-		// evaluated at read time so Quick Edit, REST and scheduled publishing work.
-		$published_parents = get_posts(
-			array(
-				'post_type'              => 'product',
-				'post_status'            => 'publish',
-				'post__in'               => $parents,
-				'posts_per_page'         => -1,
-				'fields'                 => 'ids',
-				'orderby'                => 'post__in',
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			)
-		);
-		$published_parents = array_values( array_unique( array_filter( array_map( 'absint', $published_parents ) ) ) );
-		if ( ! $published_parents ) {
-			return array();
-		}
-
-		$variations = get_posts(
-			array(
-				'post_type'              => 'product_variation',
-				'post_status'            => 'publish',
-				'post_parent__in'        => $published_parents,
-				'posts_per_page'         => -1,
-				'fields'                 => 'ids',
-				'no_found_rows'          => true,
-				'update_post_meta_cache' => false,
-				'update_post_term_cache' => false,
-			)
-		);
-
-		return array_values( array_unique( array_filter( array_map( 'absint', array_merge( $published_parents, $variations ) ) ) ) );
-	}
-
 	public static function register_block_field(): void {
-		// Conditional required/hidden schemas were added in WooCommerce 9.9.
-		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) || ! defined( 'WC_VERSION' ) || version_compare( WC_VERSION, '9.9', '<' ) ) {
+		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) || ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
 			return;
 		}
-		$ids = self::indexed_product_ids();
-		if ( ! $ids ) {
-			return;
-		}
-
-		$contains = array(
-			'type'     => 'array',
-			'contains' => array( 'enum' => $ids ),
+		woocommerce_store_api_register_endpoint_data( array(
+			'endpoint' => \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER,
+			'namespace' => 'patsch9-foodsettings',
+			'data_callback' => array( __CLASS__, 'cart_data' ),
+			'schema_callback' => static fn() => array( 'requires_ack' => array( 'type' => 'boolean', 'readonly' => true ) ),
+			'schema_type' => ARRAY_A,
+		) );
+		// Constant-size schema: compute only from canonical metadata of cart items.
+		$condition = static fn( bool $value ) => array(
+			'type' => 'object', 'required' => array( 'cart' ),
+			'properties' => array( 'cart' => array(
+				'type' => 'object', 'required' => array( 'extensions' ),
+				'properties' => array( 'extensions' => array(
+					'type' => 'object', 'required' => array( 'patsch9-foodsettings' ),
+					'properties' => array( 'patsch9-foodsettings' => array(
+						'type' => 'object', 'required' => array( 'requires_ack' ),
+						'properties' => array( 'requires_ack' => array( 'const' => $value ) ),
+					) ),
+				) ),
+			) ),
 		);
-		$required = array(
-			'type'       => 'object',
-			'properties' => array(
-				'cart' => array(
-					'type'       => 'object',
-					'properties' => array( 'items' => $contains ),
-				),
-			),
-		);
-		$hidden = array(
-			'type'       => 'object',
-			'properties' => array(
-				'cart' => array(
-					'type'       => 'object',
-					'properties' => array(
-						'items' => array(
-							'type' => 'array',
-							'not'  => array( 'contains' => array( 'enum' => $ids ) ),
-						),
-					),
-				),
-			),
-		);
-
-		woocommerce_register_additional_checkout_field(
-			array(
-				'id'            => self::BLOCK_FIELD_ID,
-				'label'         => self::acknowledgement_label(),
-				'optionalLabel' => self::acknowledgement_label(),
-				'location'      => 'order',
-				'type'          => 'checkbox',
-				'required'      => $required,
-				'hidden'        => $hidden,
-				'error_message' => self::acknowledgement_error(),
-			)
-		);
+		woocommerce_register_additional_checkout_field( array(
+			'id' => self::BLOCK_FIELD_ID, 'label' => self::acknowledgement_label(),
+			'optionalLabel' => self::acknowledgement_label(), 'location' => 'order', 'type' => 'checkbox',
+			'required' => $condition( true ), 'hidden' => $condition( false ),
+			'error_message' => self::acknowledgement_error(),
+		) );
 	}
 
 	public static function render_classic_field(): void {
